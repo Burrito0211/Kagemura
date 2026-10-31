@@ -82,6 +82,11 @@ namespace Kagemura.DevTools
 
         private void OnEnable()
         {
+            // Off in release builds, which is what playtesters get: a tester who finds the key
+            // drops enemies into a level and the playtest log can no longer say what the level
+            // was like. Editor and development builds keep it.
+            if (!Debug.isDebugBuild) return;
+
             // Bound directly rather than through the action asset: this menu suspends the Player
             // map while it is open, so a key living in that map could never close it again.
             _toggleAction = new InputAction("ToggleSpawnMenu", InputActionType.Button, toggleControl);

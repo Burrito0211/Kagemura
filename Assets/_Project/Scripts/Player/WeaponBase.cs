@@ -74,6 +74,12 @@ namespace Kagemura.Player
         /// </summary>
         public void SetEdge(float multiplier) => _edge = Mathf.Max(1f, multiplier);
 
+        /// <summary>
+        /// Raised when an attack actually starts — past the cooldown gate, so held or mashed
+        /// input that does nothing is not counted. For the bow this is the start of the draw.
+        /// </summary>
+        public event System.Action OnAttackStarted;
+
         /// <summary>Called by PlayerCombat on attack input. Respects cooldown, then swings.</summary>
         public void TryAttack(int facing)
         {
@@ -81,6 +87,7 @@ namespace Kagemura.Player
             _lastAttackTime = Time.time;
             _lastFacing = facing;
             DoAttack(facing);
+            OnAttackStarted?.Invoke();
         }
 
         protected abstract void DoAttack(int facing);

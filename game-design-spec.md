@@ -335,7 +335,11 @@ Notes:
     scenes rather than rebuilt into them (`Kagemura/Setup/6`), so no greybox layout was lost.
     Still needs the playtest question answered: did you notice which weapon was sharpened, and did
     you switch anyway?
-14. **Playtesting pass (4–5 people, start to finish).**
+14. **Playtesting pass (4–5 people, start to finish).** — **Kit ready 2026-10-06, sessions not
+    yet run.** `playtest-guide.md` has the build command, the facilitator rules, what to watch
+    for and the questions to ask. Release builds write one CSV row per level attempt
+    (`PlaytestLog`), including time spent with each weapon, which answers §2.6's "did you switch
+    anyway?" with numbers rather than recall.
 15. **Polish:** juice (hit-stop, screen shake, particles), audio, bug fixing.
 16. **Build export + buffer.**
 
