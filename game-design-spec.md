@@ -340,7 +340,11 @@ Notes:
     for and the questions to ask. Release builds write one CSV row per level attempt
     (`PlaytestLog`), including time spent with each weapon, which answers §2.6's "did you switch
     anyway?" with numbers rather than recall.
-15. **Polish:** juice (hit-stop, screen shake, particles), audio, bug fixing.
+15. **Polish:** juice (hit-stop, screen shake, particles), audio, bug fixing. — **Juice in
+    2026-10-22, unplayed; audio and bug fixing outstanding.** `CombatFeedback` listens to every
+    `Health` in the game and answers hits, kills, blocks, parries, dodges and the boss's phase
+    change with hit-stop, shake and greybox shards. All its numbers are in that one file. The
+    hit-stop shares `Time.timeScale` with the pause menus and is built not to fight them.
 16. **Build export + buffer.**
 
 ---

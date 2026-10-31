@@ -49,6 +49,15 @@ namespace Kagemura.Systems
         /// the hook for a "perfect dodge" spark/sfx during the polish pass.</summary>
         public event Action<DamageInfo> OnDamageAvoided;
 
+        // --- The same three, raised for every Health in the game ---
+        // For listeners that care about all hits rather than one body's: combat feedback has to
+        // see enemies the dev spawn menu builds mid-level, and a subscription per enemy is one
+        // more thing every spawner would have to remember. Raised after the instance events, so
+        // a body's own handlers (the parry catching a hit) have already run.
+        public static event Action<Health, DamageInfo> AnyDamaged;
+        public static event Action<Health, DamageInfo> AnyDamageAvoided;
+        public static event Action<Health> AnyDied;
+
         public int Current => _current;
         public int Max => maxHealth;
         public bool IsAlive => _current > 0;
@@ -106,6 +115,7 @@ namespace Kagemura.Systems
             if (IsInvulnerable)
             {
                 OnDamageAvoided?.Invoke(info);
+                AnyDamageAvoided?.Invoke(this, info);
                 return;
             }
 
@@ -116,6 +126,7 @@ namespace Kagemura.Systems
             if (_filter != null && !_filter.FilterDamage(ref resolved))
             {
                 OnDamageAvoided?.Invoke(resolved);
+                AnyDamageAvoided?.Invoke(this, resolved);
                 return;
             }
 
@@ -124,6 +135,7 @@ namespace Kagemura.Systems
             _current = Mathf.Max(0, _current - resolved.Amount);
             OnHealthChanged?.Invoke(_current, maxHealth);
             OnDamaged?.Invoke(resolved);
+            AnyDamaged?.Invoke(this, resolved);
 
             // Knockback (only meaningful on a dynamic body).
             if (_rb != null && _rb.bodyType == RigidbodyType2D.Dynamic && resolved.KnockbackForce > 0f)
@@ -165,6 +177,7 @@ namespace Kagemura.Systems
         private void Die()
         {
             OnDied?.Invoke();
+            AnyDied?.Invoke(this);
             if (destroyOnDeath) Destroy(gameObject);
         }
 
