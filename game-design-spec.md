@@ -212,6 +212,14 @@ plays from `EndScreen` between the kill and the victory screen.
 - Recommend: define exact story beats **after** core combat is prototyped, so narrative moments can be placed at natural gameplay pacing breaks (after a hard fight, before a boss, etc.)
 
 ### 3.3 3D Background Elements
+
+> **AS BUILT 2026-12-01: 2D art on the 3D rig.** The backdrop is a set of flat pixel-art cards
+> (sky, far peaks, mid hills and near ridge, one set per season) placed at real depths in front of
+> the step-10 perspective background camera (`BackgroundRig`). The URP camera stack composites it
+> under the 2D gameplay camera. The rig is exactly as specified below; the only change is that it
+> looks at 2D cards instead of 3D meshes. The perspective camera supplies depth parallax for
+> free. `IdleDiorama` and real 3D geometry are unused for now, and remain the upgrade path if a
+> 3D silhouette is wanted later.
 - Gameplay remains strictly 2D (2D physics, 2D colliders, sprites).
 - 3D used only for non-interactive atmosphere:
   - Parallax background layers using 3D geometry + a separate background camera.
@@ -225,6 +233,24 @@ plays from `EndScreen` between the kill and the victory screen.
 ## 4. Art Direction
 
 **Style: "Ukiyo-e stylized"** — flat, poster-like color blocking evoking Edo-period woodblock prints, rather than painterly or realistic rendering.
+
+**Medium: pixel art (decided 2026-12-01).** 32 pixels per unit, point filtered, with an
+ink-black key-line around every character, standing in for the woodblock outline. Characters
+are small rigs posed per frame and cel-shaded from three-tone ramps; cloth (sleeves, ponytail,
+cape, tongue) follows a travelling wave, so it moves on every frame. Every sprite
+is drawn by `Tools/pixelart/generate.py` and imported by `PixelArtImporter`. While that script is
+the source, art is changed by regenerating it, not by hand-editing the PNGs. Characters are kept
+mid-to-light in value on purpose: enemies telegraph by multiplying a tint over the sprite
+(§2.5), and a dark sprite swallows the tell.
+
+| Sprite | Design |
+|---|---|
+| Ren (player) | Bare-headed with wild hair and a long ink ponytail; the white mask with one vermillion stroke worn on the side of his head, face showing; a weathered sea-green kimono worn loose and open at the chest with wide hanging sleeves, high-waisted slate hakama, a dark obi with the katana and wakizashi thrust through it. Idle 4, run 8, jump 2, fall 2, dodge 4, sword 4, sickle 4, bow draw 3. |
+| Rusher | An ash-pale, hunched oni with red horns, long clawed arms and a tiger-stripe loincloth. |
+| Ranged | A chōchin-obake: a torn paper lantern with one eye and a long tongue, hopping on one wooden leg. |
+| Shielded | A stone gate-bearer carrying a temple door as a shield on its facing side, with a vermillion crest. |
+| Boss | Akabane: steel lamellar armour, a red feathered cape, an odachi and a red oni mask. In phase 2 the mask splits and Sota's face shows. |
+| Level exit | A vermillion torii gate. |
 
 - **Palette:** 4–6 colors per scene max — deep indigo, vermillion red, aged parchment cream, ink black, plus one accent color that shifts per season.
 - **Silhouettes:** Strong, readable silhouettes for enemies and background elements — favor bold shapes over fine detail, both for visual clarity in combat and to reduce art workload.
@@ -355,8 +381,8 @@ Notes:
 6. **Bow weapon** — aiming/projectile logic, resource cost.
 7. **Specials (2)** — offensive burst, then mobility.
 8. **Enemy types A and B**, then optional C.
-9. **Level greybox → art pass**, level by level. — **Greybox done 2026-08-01** (four seasons + arena, playable start to boss; see §3.1). **Art pass outstanding** and blocked on the sprite-medium question in §9 — there is no 2D art to pass with yet.
-10. **3D background layer system.**
+9. **Level greybox → art pass**, level by level. — **Greybox done 2026-08-01** (four seasons + arena, playable start to boss; see §3.1). **First art pass in 2026-12-01** (pixel art, §4): characters, tiled seasonal terrain, the torii exit and the backdrop, all fitted by `Kagemura/Setup/7` without rebuilding the levels. Still greybox: HUD, menus, projectiles and VFX.
+10. **3D background layer system.** — Code done 2026-07-31. **Wired into every level 2026-12-01** by `Kagemura/Setup/7`, drawing 2D cards (§3.3).
 11. **Boss fight (2 phases).**
 12. **Story/dialogue integration.** — **Done 2026-12-01.** Seven beats written and placed (§3.2). Had been deferred since 2026-07-31, waiting on the motivation decision.
 13. **UI/menus (main menu, pause, game over, win screen).**
@@ -393,6 +419,6 @@ Notes:
 - ~~Resource system for bow/specials: shared "Focus" meter, or separate stamina/mana?~~ **Resolved in the build:** both specials share one Focus meter; the bow uses a charge-up instead of a resource.
 - How large is the seasonal weapon edge (§2.6)? Starts at ~+20%. The number that matters is not the damage — it is whether a playtester still switches weapons inside a season. Too big and the level becomes single-weapon; too small and nobody notices. Only a playtest answers it.
 - ~~Story delivery: text boxes, voice-lite (grunts/sfx + text), or full dialogue UI with portraits?~~ **Resolved: text boxes, no portraits** (`DialogueUI`).
-- Art medium for 2D sprites: pixel art vs. hand-drawn/vector — both can support the ukiyo-e direction, but affect workload differently (pixel art may be faster solo; vector/flat-shaded may match the woodblock look more directly).
+- ~~Art medium for 2D sprites: pixel art vs. hand-drawn/vector?~~ **Resolved 2026-12-01: pixel art.** See §4.
 - Final title: confirm "Hazakura" or one of the listed alternates.
 - ~~Exact protagonist backstory/motivation?~~ **Resolved 2026-12-01: a small revenge errand that turns at the boss.** Ren chases the bandits who robbed Oume, the boss turns out to be Ren's sworn brother Sota, and Sota reveals the Kagami–Kurogane feud. See §3.2.

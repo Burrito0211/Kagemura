@@ -65,3 +65,6 @@ crashlytics-build.properties
 .vscode/
 *.slnx
 UpgradeLog*.htm
+
+# Level preview renders (Kagemura/Dev/Capture Level Previews)
+/LevelPreviews/

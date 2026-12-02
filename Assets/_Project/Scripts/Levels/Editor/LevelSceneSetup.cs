@@ -62,12 +62,13 @@ namespace Kagemura.LevelTools
         /// Data, then scenes, then Build Settings — the order they depend on each other in. The one
         /// command to run after pulling this branch, and the one to re-run after tuning a level.
         /// </summary>
-        [MenuItem("Kagemura/Setup/Build the Whole Game Flow (steps 4, 5, 6, then 3)")]
+        [MenuItem("Kagemura/Setup/Build the Whole Game Flow (steps 4, 5, 6, 7, then 3)")]
         public static void BuildEverything()
         {
             CreateLevelDataAssets();
             BuildLevelScenes();
             FitSeasonalEdge();
+            LevelDressing.DressLevels();
             Kagemura.DevTools.MenuSceneSetup.RegisterScenesInBuildSettings();
         }
 
@@ -392,10 +393,8 @@ namespace Kagemura.LevelTools
         /// colour is the sky, and the global 2D light is how warm or cold everything under it
         /// reads. The terrain tint is applied as the slabs are built.
         ///
-        /// The 3D backdrop of step 10 is deliberately not wired in here. BackgroundRig needs its
-        /// own camera, a background layer and actual 3D geometry to draw, and a half-built URP
-        /// camera stack renders black — which would make every level look broken rather than
-        /// unfinished. A flat sky colour is the honest greybox stand-in for it.
+        /// The backdrop of step 10 is not wired in here: step 7 (LevelDressing) adds it, along with
+        /// the pixel art, once the art exists. Without step 7 the flat sky colour stands in for it.
         /// </summary>
         private static void ApplyPalette(Scene scene, LevelData data)
         {
