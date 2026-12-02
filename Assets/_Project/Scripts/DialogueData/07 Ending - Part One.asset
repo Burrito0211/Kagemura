@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71b28e4c0a9df3648b5c1e07a2d96f83, type: 3}
+  m_Name: 07 Ending - Part One
+  m_EditorClassIdentifier: Assembly-CSharp::Kagemura.Narrative.DialogueData
+  lines:
+  - speaker: "Sota"
+    text: "Good. You've stopped dropping your guard."
+  - speaker: "Ren"
+    text: "Why? The teahouse, the bandits, the yokai... why any of it?"
+  - speaker: "Sota"
+    text: "To draw you out. A Kagami in hiding can't be protected."
+  - speaker: "Ren"
+    text: "Kagami? I'm nobody's son. I'm a ronin from a burned village."
+  - speaker: "Sota"
+    text: "Kagemura didn't burn by chance. The Kagami and the Kurogane have fed their feud to the yokai for ten years. You are the last of your father's blood."
+  - speaker: "Sota"
+    text: "The Kurogane are calling the Night Parade. A hundred demons, on the first night of spring. They mean to end your line with it."
+  - speaker: "Sota"
+    text: "The sword was always yours. Take it home to Oume. Then run, or fight. Just don't do it alone."
+  - speaker: ""
+    text: "The snow keeps falling. On the blade's collar sits a crest Ren has never seen, and somehow knows."
+  - speaker: ""
+    text: "END OF PART ONE. The Night Parade is coming."
+  pauseGame: 1
+  charactersPerSecond: 45

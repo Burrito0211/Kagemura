@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Kagemura.Enemies;
+using Kagemura.Narrative;
 using Kagemura.Player;
 using Kagemura.Systems;
 using UnityEngine;
@@ -38,6 +39,11 @@ namespace Kagemura.UI
         [Header("Wording")]
         [SerializeField] private string defeatTitle = "FALLEN";
         [SerializeField] private string victoryTitle = "THE BLADE RESTS";
+
+        [Header("Story (spec §3.2)")]
+        [Tooltip("Played between the boss dying and the victory screen — the ending of Part One. " +
+                 "Empty goes straight to the screen, as before.")]
+        [SerializeField] private DialogueData victoryBeat;
 
         private Outcome _outcome = Outcome.Defeat;
         private bool _resolved;
@@ -100,6 +106,16 @@ namespace Kagemura.UI
         {
             // Unscaled, so the delay still elapses if something else has already frozen the game.
             yield return new WaitForSecondsRealtime(delay);
+
+            // The ending is told before the screen that ends it. Waited on in real time: the box
+            // pauses the game while it plays.
+            var dialogue = DialogueUI.Instance;
+            if (_outcome == Outcome.Victory && victoryBeat != null && dialogue != null)
+            {
+                while (dialogue.IsPlaying) yield return null;
+                dialogue.Play(victoryBeat);
+                while (dialogue.IsPlaying) yield return null;
+            }
 
             SetTitle(_outcome == Outcome.Victory ? victoryTitle : defeatTitle);
             Open();

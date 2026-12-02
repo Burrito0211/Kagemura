@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71b28e4c0a9df3648b5c1e07a2d96f83, type: 3}
+  m_Name: 03 Autumn - The Old Village Road
+  m_EditorClassIdentifier: Assembly-CSharp::Kagemura.Narrative.DialogueData
+  lines:
+  - speaker: ""
+    text: "Autumn. The road runs through Kagemura, the village Ren has not walked in ten years."
+  - speaker: "Ren"
+    text: "Ash under the leaves. Still."
+  - speaker: "Ren"
+    text: "The night it burned, I ran. Sota stayed behind. I never found what was left of him."
+  - speaker: "Ren"
+    text: "These yokai aren't wild. They hunt in a line, like soldiers. Someone is leading them."
+  pauseGame: 1
+  charactersPerSecond: 45

@@ -160,22 +160,51 @@ hand-dressed and stop being regenerated.
 
 ### 3.2 Story
 
-> **STATUS — DEFERRED 2026-07-31. Do not pick this up unless explicitly asked.**
->
-> **Deferred, not cut.** The story stays in the design; only the authoring work is postponed.
->
-> What exists: the whole delivery system — `DialogueData`, `DialogueTrigger`, `DialogueUI`
-> (commit `96b7590`). It works and needs no further code.
->
-> What does not exist: any content. There are zero `DialogueData` assets in the project and
-> zero `DialogueTrigger` instances in any scene, so every beat is currently a no-op.
->
-> Why deferred: blocked on the protagonist's motivation (§9), which is undecided — beats
-> can't be written before the thing they reveal exists. §3.2 also recommends placing beats
-> after combat pacing is known, and the levels (Build Order step 9) aren't built yet.
->
-> To resume: decide the motivation in §9, author `DialogueData` assets, drop
-> `DialogueTrigger` components into the level scenes. No new scripts required.
+> **STATUS — WRITTEN 2026-12-01 (Build Order step 12).** Seven beats are authored as `DialogueData`
+> assets in `Assets/_Project/Scripts/DialogueData/` and placed by `Kagemura/Setup/7`. Edit the
+> wording in those assets; the setup step never overwrites them. Not yet playtested: beat
+> placement and length still need the playtest's read on pacing.
+
+**Shape: a story in two parts. This game is Part One.** Part One plays as an ordinary, small
+revenge errand, and its final boss turns it into something bigger. Part Two is where that bigger
+thing gets fought. **Part Two is a hook, not scope.** It would be a separate game or expansion
+with its own cut list, and nothing here builds toward it beyond the final lines. §8 still
+holds: one boss, linear, no branches.
+
+**Cast**
+
+| Who | What |
+|---|---|
+| **Ren** | The masked ronin. Bare-headed, with a white mask (one vermillion stroke) worn pushed to the side of his head, and a loose sea-green kimono. Grew up in Kagemura ("shadow village"), which burned ten years ago; Ren ran that night. Believes he is nobody's son. |
+| **Oume** | The old woman who runs the Willow teahouse and took Ren in. Opening beat only. |
+| **Akabane, "the Red Feather"** | Bandit chief in a red oni mask. His raiders, with yokai at their heels, burned the teahouse and stole the sword of Oume's late husband. The boss. |
+| **Sota** | Ren's sworn brother from the Kagemura dojo, thought to have died in the fire. Akabane is Sota. |
+| **The Kagami and the Kurogane** | Two great houses that have feuded in the shadows for ten years, feeding their grudge to the yokai. Ren is the last of the Kagami. They are named only in the ending; they belong to Part Two. |
+
+**Part One: the small revenge (the four seasons)**
+
+| Beat | Where | What it does |
+|---|---|---|
+| 1. The Burned Teahouse | Spring, start | The hook. The Red Feather band burned Oume's teahouse and took her husband's sword, and Ren goes after them. Small, personal, ordinary. |
+| 2. The Storm Road | Summer, start | A dying bandit: "the chief said you'd come... said you still hold your sword too high." Only one man ever said that to Ren. |
+| 3. The Old Village Road | Autumn, start | The trail runs through the ruins of Kagemura. Ren remembers running while Sota stayed. The yokai hunt in formation, so someone is leading them. |
+| 4. Above the Snowline | Winter, start | No more trails. Whoever is behind the red mask, it ends tonight. Winter is where the game stops helping (§2.6), and the story stops dropping hints too. |
+| 5. The Red Feather | Arena, start | Akabane: "Take it from me. The way we used to." |
+
+**The turn: the boss (end of Part One)**
+
+| Beat | Where | What it does |
+|---|---|---|
+| 6. The Mask Breaks | Boss phase 2 | The red mask splits and Sota's face shows through. **The broken mask is also the phase-2 visual tell (§2.5).** The boss sprite swaps to the unmasked set at the same moment, so one image does both the story's job and the fight's. |
+| 7. Part One ends | Boss defeated, before the victory screen | Sota staged the raids to draw Ren out. Kagemura did not burn by chance: the Kagami and the Kurogane have fed their feud to the yokai for a decade, Ren is the last Kagami, and the Kurogane are calling the Night Parade (Hyakki Yagyō) for the first night of spring. The stolen sword was always Ren's, and it bears the Kagami crest. The victory screen reads **END OF PART ONE**. |
+
+**Part Two (not in scope):** the Night Parade, the two houses, and Ren choosing whether to carry
+the Kagami name. Recorded here only so the ending's promises stay consistent if Part Two is ever
+made.
+
+**Delivery:** text boxes with no portraits (§9). Every beat pauses the game. Beats 1–5 open a
+level or the arena, beat 6 fires on the boss's phase change (`BossStoryBeats`), and beat 7
+plays from `EndScreen` between the kill and the victory screen.
 
 - Short, linear narrative following a masked ronin traveling through yokai-corrupted land across the four seasons, driven by a personal motivation (revenge, redemption, or seeking someone lost) revealed gradually.
 - Structure: opening hook (why the ronin is on this path) → 1–2 mid-game story beats (one per season transition, revealing more of the motivation/backstory) → ending resolved at the boss fight.
@@ -329,7 +358,7 @@ Notes:
 9. **Level greybox → art pass**, level by level. — **Greybox done 2026-08-01** (four seasons + arena, playable start to boss; see §3.1). **Art pass outstanding** and blocked on the sprite-medium question in §9 — there is no 2D art to pass with yet.
 10. **3D background layer system.**
 11. **Boss fight (2 phases).**
-12. ~~**Story/dialogue integration.**~~ — **DEFERRED 2026-07-31, skip this step.** System is built; content is unwritten and blocked on §9's motivation question. Full note in §3.2.
+12. **Story/dialogue integration.** — **Done 2026-12-01.** Seven beats written and placed (§3.2). Had been deferred since 2026-07-31, waiting on the motivation decision.
 13. **UI/menus (main menu, pause, game over, win screen).**
 13.5. **Seasonal weapon edge (§2.6).** — **DONE 2026-08-04.** Fitted into the five existing level
     scenes rather than rebuilt into them (`Kagemura/Setup/6`), so no greybox layout was lost.
@@ -361,9 +390,9 @@ Notes:
 
 ## 9. Open Questions (to resolve during prototyping)
 - ~~Final decision: dodge-only vs. dodge+parry?~~ **Resolved 2026-07-30: dodge + parry.** See §2.3.
-- Resource system for bow/specials: shared "Focus" meter, or separate stamina/mana?
+- ~~Resource system for bow/specials: shared "Focus" meter, or separate stamina/mana?~~ **Resolved in the build:** both specials share one Focus meter; the bow uses a charge-up instead of a resource.
 - How large is the seasonal weapon edge (§2.6)? Starts at ~+20%. The number that matters is not the damage — it is whether a playtester still switches weapons inside a season. Too big and the level becomes single-weapon; too small and nobody notices. Only a playtest answers it.
-- Story delivery: text boxes, voice-lite (grunts/sfx + text), or full dialogue UI with portraits?
+- ~~Story delivery: text boxes, voice-lite (grunts/sfx + text), or full dialogue UI with portraits?~~ **Resolved: text boxes, no portraits** (`DialogueUI`).
 - Art medium for 2D sprites: pixel art vs. hand-drawn/vector — both can support the ukiyo-e direction, but affect workload differently (pixel art may be faster solo; vector/flat-shaded may match the woodblock look more directly).
 - Final title: confirm "Hazakura" or one of the listed alternates.
-- Exact protagonist backstory/motivation (revenge vs. redemption vs. searching for someone) — needed before writing story beats. **This is what Build Order step 12 is blocked on (deferred 2026-07-31, see §3.2); answering it is what unblocks it.**
+- ~~Exact protagonist backstory/motivation?~~ **Resolved 2026-12-01: a small revenge errand that turns at the boss.** Ren chases the bandits who robbed Oume, the boss turns out to be Ren's sworn brother Sota, and Sota reveals the Kagami–Kurogane feud. See §3.2.
